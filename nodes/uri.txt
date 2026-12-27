@@ -3,14 +3,14 @@ hysteria://137.175.82.41:45678?auth=dongtaiwang.com&upmbps=100&downmbps=100&secu
 hysteria://137.175.82.42:25671?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
 hysteria://137.175.82.43:25672?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
 hysteria://137.175.82.44:25673?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
-hysteria://[2001:bc8:32d7:17b::2]:11000?auth=&upmbps=100&downmbps=100&security=tls&sni=apple.com&allowInsecure=true&alpn=h3
+hysteria://[2001:bc8:32d7:17b::2]:11000?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=apple.com&allowInsecure=true&alpn=h3
 hysteria://[2001:bc8:32d7:17b::2]:11000?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=apple.com&allowInsecure=true&alpn=h3
 hysteria://38.174.184.194:20022?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
 hysteria://38.174.184.195:25674?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
 hysteria://45.150.65.154:47119?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
-hysteria://5.83.129.143:26691?auth=&upmbps=100&downmbps=100&security=tls&sni=apple.com&allowInsecure=true&alpn=h3
+hysteria://5.83.129.143:26691?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=apple.com&allowInsecure=true&alpn=h3
 hysteria://5.83.129.90:54177?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
-hysteria://62.210.70.191:33221?auth=&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
+hysteria://62.210.70.191:33221?auth=dongtaiwang.com&upmbps=100&downmbps=100&security=tls&sni=bing.com&allowInsecure=true&alpn=h3
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::4]:22000?upmbps=100&downmbps=100&security=tls&sni=www.microsoft.com&allowInsecure=true&alpn=h3
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000?upmbps=100&downmbps=100&security=tls&sni=www.microsoft.com&allowInsecure=true&alpn=h3
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::7]:22000?upmbps=100&downmbps=100&security=tls&sni=www.microsoft.com&allowInsecure=true&alpn=h3
