@@ -170,6 +170,14 @@ export function toNumber(value) {
 	return "";
 }
 
+/**
+ * Hysteria 认证字符串。mihomo/Clash 配置有 auth-str（连字符）和 auth_str（下划线）两种写法，
+ * 统一节点模型可能原样保留其中任一种，读取时都需兼容。
+ */
+export function hysteriaAuth(node) {
+	return node.auth_str || node["auth-str"] || "";
+}
+
 /** 统一节点模型排序键，保证跨请求编号稳定。 */
 function nodeSortKey(node) {
 	return [
@@ -542,7 +550,7 @@ export function nodeToUri(node) {
 	if (type === "hysteria") {
 		// 对齐现代客户端（Mihomo / NekoBox / v2rayN 等）识别的参数格式：
 		// security=tls + allowInsecure=true + sni + alpn=h3，不输出 peer/insecure=1/空 obfs 等旧参数。
-		const auth = node.auth_str ?? "";
+		const auth = hysteriaAuth(node);
 		const sni = node.sni ?? "";
 		const alpn = node.alpn?.[0] ?? "h3";
 		const params = new URLSearchParams();

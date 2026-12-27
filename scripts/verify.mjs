@@ -246,6 +246,29 @@ check("vless tls.enabled 为 true", vlessOut.tls?.enabled === true);
 check("vless grpc service_name 正确读取", vlessOut.transport?.type === "grpc" && vlessOut.transport.service_name === "TunService");
 check("hysteria 缺省带宽回退数值", typeof sbStrict.outbounds[1].up_mbps === "number" && typeof sbStrict.outbounds[1].down_mbps === "number");
 
+// 回归：mihomo/Clash 的 Hysteria 使用 auth-str（连字符）和字符串带宽；sing-box 的 network 是
+// 「允许转发的目标网络」，省略才同时支持 TCP/UDP，不能把上游 protocol: udp 写成 network: udp。
+const clashHysteria = {
+	type: "hysteria", server: "62.210.70.191", port: 33221, name: "Clash Hysteria",
+	"auth-str": "dongtaiwang.com", sni: "bing.com", alpn: ["h3"], "skip-cert-verify": true,
+	protocol: "udp", up: "11 Mbps", down: "55 Mbps",
+};
+const clashHysteriaSb = JSON.parse(render.renderSingbox([clashHysteria])).outbounds[0];
+check("hysteria 读取 Clash 的 auth-str", clashHysteriaSb.auth_str === "dongtaiwang.com");
+check("hysteria 解析带单位的字符串带宽", clashHysteriaSb.up_mbps === 11 && clashHysteriaSb.down_mbps === 55);
+check("hysteria 不把上游 protocol: udp 写成 sing-box network: udp", !("network" in clashHysteriaSb));
+check("hysteria 不输出空的可选 obfs/auth_str", !("obfs" in clashHysteriaSb) && "auth_str" in clashHysteriaSb);
+check("hysteria 同时提供两种 auth 字段时优先非空值", (() => {
+	const sb = JSON.parse(render.renderSingbox([{ ...clashHysteria, auth_str: "", "auth-str": "from-kebab" }]));
+	return sb.outbounds[0].auth_str === "from-kebab";
+})());
+check("hysteria URI 也读取 auth-str", common.nodeToUri(clashHysteria).includes("auth=dongtaiwang.com"));
+const unsupportedTransportSb = JSON.parse(render.renderSingbox([
+	{ type: "vless", server: "1.1.1.1", port: 443, uuid: "u1", name: "httpupgrade", network: "httpupgrade", "http-upgrade-opts": { path: "/up" } },
+	{ type: "vmess", server: "1.1.1.1", port: 443, uuid: "u1", name: "h2", network: "h2" },
+]));
+check("sing-box 跳过未映射的传输，不静默降级为裸 TCP", unsupportedTransportSb.outbounds.length === 0);
+
 const xhttpNode = {
 	type: "vless", server: "2001:db8::14", port: 37783, uuid: "u-xhttp", name: "xhttp节点",
 	tls: true, servername: "www.yahoo.com", "client-fingerprint": "chrome",

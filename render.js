@@ -1,5 +1,5 @@
 import yaml from "js-yaml";
-import { nodeToUri, toNumber } from "./common.js";
+import { hysteriaAuth, nodeToUri, toNumber } from "./common.js";
 
 /** 通用订阅：Base64 编码的 URI 列表（每行一条）。 */
 export function renderUri(nodes) {
@@ -39,20 +39,24 @@ function toOutbound(node) {
 	const base = { type, tag: name, server, server_port: Number(port) };
 
 	if (type === "hysteria") {
-		return {
+		const outbound = {
 			...base,
 			up_mbps: toNumber(node.up) || 100,
 			down_mbps: toNumber(node.down) || 100,
-			auth_str: node.auth_str ?? "",
-			obfs: node.obfs ?? "",
-			network: "udp",
-			tls: {
-				enabled: true,
-				server_name: node.sni ?? "",
-				alpn: node.alpn?.length ? node.alpn : ["h3"],
-				insecure: node["skip-cert-verify"] ?? true,
-			},
 		};
+		const auth = hysteriaAuth(node);
+		if (auth) outbound.auth_str = auth;
+		if (node.obfs) outbound.obfs = node.obfs;
+		// 不输出 network：sing-box 的该字段是「允许转发的目标网络」，缺省同时启用 TCP/UDP。
+		// 上游 Clash 的 protocol: udp 是 Hysteria 传输模式，不能映射成 sing-box 的 network: udp，
+		// 否则内核会以 "TCP is not supported by outbound" 拒绝所有普通 TCP 代理请求。
+		outbound.tls = {
+			enabled: true,
+			server_name: node.sni ?? "",
+			alpn: node.alpn?.length ? node.alpn : ["h3"],
+			insecure: node["skip-cert-verify"] ?? true,
+		};
+		return outbound;
 	}
 
 	if (type === "hysteria2") {
@@ -113,6 +117,10 @@ function toOutbound(node) {
 				type: "grpc",
 				service_name: node["grpc-opts"]?.["grpc-service-name"] ?? node["grpc-opts"]?.["rpc-service-name"] ?? "",
 			};
+		} else if (network !== "tcp") {
+			// 只映射官方 V2Ray Transport 中已实现且上游节点模型可表达的传输；
+			// 其余（如 http/quic/httpupgrade）不能静默降级成裸 TCP，否则节点必不可用。
+			return null;
 		}
 		return outbound;
 	}

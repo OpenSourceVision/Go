@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node main.js",
     "check": "node scripts/verify.mjs",
+    "check:singbox": "node scripts/check-singbox.mjs",
     "actions": "node scripts/actions.mjs"
   },
   "dependencies": {

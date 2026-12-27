@@ -8,8 +8,6 @@
       "up_mbps": 11,
       "down_mbps": 55,
       "auth_str": "dongtaiwang.com",
-      "obfs": "",
-      "network": "udp",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
@@ -27,8 +25,6 @@
       "up_mbps": 11,
       "down_mbps": 55,
       "auth_str": "dongtaiwang.com",
-      "obfs": "",
-      "network": "udp",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
@@ -46,8 +42,6 @@
       "up_mbps": 11,
       "down_mbps": 55,
       "auth_str": "dongtaiwang.com",
-      "obfs": "",
-      "network": "udp",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
@@ -65,8 +59,6 @@
       "up_mbps": 11,
       "down_mbps": 55,
       "auth_str": "dongtaiwang.com",
-      "obfs": "",
-      "network": "udp",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
@@ -84,8 +76,6 @@
       "up_mbps": 11,
       "down_mbps": 55,
       "auth_str": "dongtaiwang.com",
-      "obfs": "",
-      "network": "udp",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
@@ -103,8 +93,6 @@
       "up_mbps": 20,
       "down_mbps": 20,
       "auth_str": "dongtaiwang.com",
-      "obfs": "",
-      "network": "udp",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
@@ -122,8 +110,6 @@
       "up_mbps": 20,
       "down_mbps": 20,
       "auth_str": "dongtaiwang.com",
-      "obfs": "",
-      "network": "udp",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
@@ -140,9 +126,7 @@
       "server_port": 33221,
       "up_mbps": 11,
       "down_mbps": 55,
-      "auth_str": "",
-      "obfs": "",
-      "network": "udp",
+      "auth_str": "dongtaiwang.com",
       "tls": {
         "enabled": true,
         "server_name": "bing.com",
