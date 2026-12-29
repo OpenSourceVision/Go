@@ -12,7 +12,7 @@
  */
 import { execFileSync } from "node:child_process";
 
-const REPO = "OpenSourceVision/Chrome-Go";
+const REPO = "OpenSourceVision/ChromeGo";
 const WORKFLOW = "daily.yml";
 const API = "https://api.github.com";
 
