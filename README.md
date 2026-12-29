@@ -2,7 +2,7 @@
 最近更新：2026-12-28 20:53 (UTC+8) · 可用节点：12 个
 <!-- status:end -->
 
-# ChromeGo
+# Go
 
 每日自动抓取上游节点，按落地 IP 国家重命名，生成订阅文件。
 
@@ -11,29 +11,29 @@
 GitHub 直链：
 
 ```
-https://raw.githubusercontent.com/OpenSourceVision/ChromeGo/main/outputs/uri.txt
+https://raw.githubusercontent.com/OpenSourceVision/Go/main/outputs/uri.txt
 ```
 
 ```
-https://raw.githubusercontent.com/OpenSourceVision/ChromeGo/main/outputs/clash.yaml
+https://raw.githubusercontent.com/OpenSourceVision/Go/main/outputs/clash.yaml
 ```
 
 ```
-https://raw.githubusercontent.com/OpenSourceVision/ChromeGo/main/outputs/singbox.json
+https://raw.githubusercontent.com/OpenSourceVision/Go/main/outputs/singbox.json
 ```
 
 CDN 加速：
 
 ```
-https://cdn.jsdelivr.net/gh/OpenSourceVision/ChromeGo@main/outputs/uri.txt
+https://cdn.jsdelivr.net/gh/OpenSourceVision/Go@main/outputs/uri.txt
 ```
 
 ```
-https://cdn.jsdelivr.net/gh/OpenSourceVision/ChromeGo@main/outputs/clash.yaml
+https://cdn.jsdelivr.net/gh/OpenSourceVision/Go@main/outputs/clash.yaml
 ```
 
 ```
-https://cdn.jsdelivr.net/gh/OpenSourceVision/ChromeGo@main/outputs/singbox.json
+https://cdn.jsdelivr.net/gh/OpenSourceVision/Go@main/outputs/singbox.json
 ```
 
 ## 运行

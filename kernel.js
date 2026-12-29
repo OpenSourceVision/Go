@@ -14,7 +14,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const KERNEL_DIR = path.join(ROOT, "mihomo");
 const LATEST_API = "https://api.github.com/repos/MetaCubeX/mihomo/releases/latest";
 const REQUEST_TIMEOUT_MS = 30000;
-const USER_AGENT = "ChromeGo/1.0";
+const USER_AGENT = "Go/1.0";
 
 /** 根据运行平台返回内核文件名、资产匹配正则与解压方式。 */
 export function platformSpec(platform = process.platform, arch = process.arch) {
